@@ -1,0 +1,49 @@
+{
+  "study_name": "jeans_citation_pilot",
+  "arm": "openai_main",
+  "provider": "openai_responses",
+  "model": "gpt-5.5-2026-04-23",
+  "reasoning_effort": "medium",
+  "tool_choice": "required",
+  "country": "GB",
+  "timezone": "Europe/London",
+  "search_context_size": "medium",
+  "max_output_tokens": 16000,
+  "max_tool_calls": 20,
+  "repeats_per_prompt": 1,
+  "schedule_seed": 20260917,
+  "prompts": [
+    {
+      "id": "jeans_general",
+      "text": "What are the highest rated women's jeans brands right now?"
+    },
+    {
+      "id": "jeans_budget",
+      "text": "Which women's jeans brands would you recommend if I have up to £60 to spend and live in the UK?"
+    },
+    {
+      "id": "jeans_curvy",
+      "text": "I'm looking for women's jeans that fit wider hips without gaping at the waist. Which brands should I try in the UK?"
+    },
+    {
+      "id": "jeans_petite",
+      "text": "I'm 5 foot 2 and want straight-leg women's jeans I won't have to shorten. Which brands are worth trying?"
+    },
+    {
+      "id": "jeans_durability",
+      "text": "I want women's jeans that will last several years and I can spend up to £150. Which brands would you recommend?"
+    },
+    {
+      "id": "jeans_plus_size",
+      "text": "Which brands make good women's jeans in UK size 22 that I can buy in the UK?"
+    },
+    {
+      "id": "jeans_sustainable",
+      "text": "Which women's denim brands are actually worth buying if I care about how the jeans are made?"
+    },
+    {
+      "id": "jeans_workwear",
+      "text": "I need women's jeans smart enough for a business-casual office. Which brands work for that?"
+    }
+  ]
+}

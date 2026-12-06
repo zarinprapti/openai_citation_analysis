@@ -1,0 +1,12 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+data/
+analysis/
+features/
+comparisons/
+variation/
+ranking/
+models/
+.env

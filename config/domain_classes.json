@@ -1,0 +1,16 @@
+{
+  "publisher": ["vogue.com", "gq.com", "nytimes.com", "wirecutter.com", "goodhousekeeping.com",
+                "cosmopolitan.com", "elle.com", "harpersbazaar.com", "refinery29.com",
+                "who-what-wear.com", "whowhatwear.com", "instyle.com", "glamour.com",
+                "telegraph.co.uk", "theguardian.com", "independent.co.uk", "standard.co.uk",
+                "goodto.com", "womanandhome.com", "marieclaire.co.uk", "stylist.co.uk",
+                "buzzfeed.com", "esquire.com", "menshealth.com", "thetimes.co.uk"],
+  "forum":     ["reddit.com", "quora.com", "mumsnet.com", "thestudentroom.co.uk",
+                "styleforum.net", "tiktok.com", "youtube.com", "instagram.com",
+                "pinterest.com", "x.com", "twitter.com"],
+  "retailer":  ["amazon.co.uk", "amazon.com", "asos.com", "johnlewis.com", "next.co.uk",
+                "nordstrom.com", "zalando.co.uk", "marksandspencer.com", "very.co.uk",
+                "revolve.com", "net-a-porter.com", "selfridges.com", "shopbop.com"],
+  "aggregator": ["trustpilot.com", "productreview.com.au", "lyst.com", "lyst.co.uk",
+                 "shopstyle.com", "google.com"]
+}
