@@ -385,20 +385,25 @@ def lopo_auc(rows, names, kind, seed=SEED):
     from sklearn.metrics import roc_auc_score
 
     data = rows[rows["scraped"] == 1]
-    x, y, groups = _impute(data[names]).astype(float).values, data["cited"].values, data["prompt_id"].values
+    x = data[names].astype(float)
+    y, groups = data["cited"].values, data["prompt_id"].values
     scores = np.zeros(len(y))
     for prompt in np.unique(groups):
         test = groups == prompt
+        # A feature absent throughout training carries no signal for this fold.
+        medians = x.loc[~test].median().fillna(0.0)
+        train_x = x.loc[~test].fillna(medians).to_numpy()
+        test_x = x.loc[test].fillna(medians).to_numpy()
         if kind == "logistic":
-            mean, sd = x[~test].mean(0), x[~test].std(0) + 1e-9
+            mean, sd = train_x.mean(0), train_x.std(0) + 1e-9
+            train_x = (train_x - mean) / sd
+            test_x = (test_x - mean) / sd
             model = LogisticRegression(max_iter=2000, C=1.0)
-            model.fit((x[~test] - mean) / sd, y[~test])
-            scores[test] = model.predict_proba((x[test] - mean) / sd)[:, 1]
         else:
             model = GradientBoostingClassifier(n_estimators=200, max_depth=2, learning_rate=0.05,
                                                subsample=0.8, random_state=seed)
-            model.fit(x[~test], y[~test])
-            scores[test] = model.predict_proba(x[test])[:, 1]
+        model.fit(train_x, y[~test])
+        scores[test] = model.predict_proba(test_x)[:, 1]
     return round(float(roc_auc_score(y, scores)), 4)
 
 
