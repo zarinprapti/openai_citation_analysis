@@ -77,7 +77,7 @@ source .venv/bin/activate
 python3 run_tests.py
 ```
 
-Expected: `OK — 151 tests passed, 23 skipped`. Tests are skipped when an optional package
+Look for `OK` in the final summary. The total includes skipped tests. Tests are skipped when an optional package
 isn't installed. The tests use synthetic responses and local mock servers. They need no
 API key and cost nothing. **Do not collect data until they pass.**
 
