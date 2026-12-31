@@ -40,6 +40,7 @@ except ImportError as error:                                   # pragma: no cove
                       "scikit-learn shap matplotlib scipy") from error
 
 from .analyse import read_json
+from .coverage_report import write_report
 from .pagefeatures import brand_owner, brand_slugs, compile_brands
 
 SEED = 20261205
@@ -758,6 +759,9 @@ def run_citemodel(explore_path, features_path, out_path, bm25_path=None,
 
     rows = build_rows(trail, features, bm25, queries, brand_config)
     rows.to_csv(out / "model_rows.csv", index=False, encoding="utf-8-sig")
+    coverage, coverage_note = write_report(
+        rows[["prompt_id", "cited", "scraped"]].to_dict("records"), out)
+    print(coverage_note)
     names = feature_columns(rows)
     content = feature_columns(rows, include_search=False)
     scraped = rows[rows["scraped"] == 1]
@@ -817,6 +821,7 @@ def run_citemodel(explore_path, features_path, out_path, bm25_path=None,
         "rows": len(rows), "rows_with_page_features": len(scraped),
         "cited_rows_with_page_features": int(scraped["cited"].sum()),
         "responses": int(rows["trial_id"].nunique()), "prompts": int(rows["prompt_id"].nunique()),
+        "page_coverage": coverage,
         "logistic": fit, "shap": shap_summary,
         "flip_strata_same_prompt": int(len(flip_strata)),
         "flip_pages": int(flips["url_key"].nunique()) if not flips.empty else 0,
@@ -826,9 +831,8 @@ def run_citemodel(explore_path, features_path, out_path, bm25_path=None,
                                    if "position" in set(neighbour_table.get("feature", [])) else None),
         "seed": seed,
         "notes": ["Associations, not causes. Repeats of one prompt are not independent; "
-                  "intervals resample whole prompts (8), so they are approximate.",
-                  "Page features exist only for scraped pages; cited pages were missing more "
-                  "often (blocked retailers).",
+                  "intervals resample whole prompts, so they are approximate.",
+                  coverage_note,
                   "SHAP splits credit between correlated features (e.g. shop page, prices, "
                   "no author), so read the group chart alongside the feature chart."]}
     (out / "citemodel_summary.json").write_text(json.dumps(summary, indent=2, default=float),

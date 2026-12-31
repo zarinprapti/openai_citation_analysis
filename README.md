@@ -256,9 +256,29 @@ sca_project/
 | `analysis/combined_explore/source_trail.csv` | where each source appeared in the model's search results |
 | `data/pages/pages.csv`, `extracted/*.json` | scrape status, metadata and extracted page text |
 | `analysis/features/contrast_*.csv` | cited vs never-cited page feature contrasts |
+| `analysis/citemodel/page_coverage.csv` | page features available for cited and uncited appearances, overall and by prompt |
 | `analysis/citemodel/charts/*.png` | correlation, odds-ratio, SHAP, flip-page and neighbour charts |
 
 ---
+
+### Check which pages the model can use
+
+Before interpreting the page features, open `page_coverage.csv`. Each row compares the
+percentage of cited and uncited page appearances with usable page features. A page seen in
+three responses counts three times. The overall row pools appearances across prompts.
+
+For example, if 2 of 5 cited appearances and 6 of 10 uncited appearances have features,
+`gap_pp` is 40% − 60% = −20 percentage points. A negative gap means cited appearances are
+underrepresented in the feature analysis. A blank gap means one group was absent.
+The gap alone cannot explain why pages were missing or how the results would change.
+
+The `citemodel` command writes this report automatically. To generate just the CSV from
+an existing run with Python 3.10+ and the standard library, run the following from the
+repository root.
+
+```bash
+python -m sca.coverage_report analysis/citemodel
+```
 
 ## Measurement rules
 
