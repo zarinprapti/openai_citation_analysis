@@ -49,7 +49,7 @@ def main():
 
     print()
     if result.wasSuccessful():
-        print(f"OK — {result.testsRun} tests passed"
+        print(f"OK — {result.testsRun} tests run"
               + (f", {len(result.skipped)} skipped" if result.skipped else ""))
         print("The package is working. Next: py run.py plan --config config/study_pilot.json "
               "--batch data/pilot")
